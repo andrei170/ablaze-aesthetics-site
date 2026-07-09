@@ -46,7 +46,12 @@
     display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
   .rname{font-weight:600;font-size:15px}
   .bar{height:7px;background:#0b0f15;border-radius:99px;margin-top:9px;overflow:hidden}
-  .fill{height:100%;border-radius:99px}
+  .fill{height:100%;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  .row{transition:transform .18s ease,border-color .18s ease}
+  .row:hover{transform:translateY(-2px);border-color:#3a4757}
+  a{outline:none}
   .badge{font-weight:800;font-size:15px;min-width:46px;height:46px;border-radius:10px;
     display:flex;align-items:center;justify-content:center;color:#0d1117}
   .gF{background:var(--gradF)}.gD{background:var(--gradD)}.gC{background:var(--gradC)}
@@ -98,7 +103,7 @@
     <div class="gradecard">
       <div class="eyebrow" style="position:relative">Overall Grade</div>
       <div class="bigletter">C-</div>
-      <div class="score100">62 / 100</div>
+      <div class="score100"><span id="scoreNum">0</span> / 100</div>
     </div>
     <div class="heroread">
       <h2>A warm, well-written brand, with no proof and no local muscle.</h2>
@@ -185,5 +190,16 @@
 </div>
 
 <footer>Prepared by Andrei Givero · AG Consulting &nbsp;|&nbsp; andrei170.github.io/ag1</footer>
+<script>
+  // animate scorecard bars: capture, zero, restore on scroll-in
+  var fills=[].slice.call(document.querySelectorAll('.fill'));
+  fills.forEach(function(f){f.dataset.w=f.style.width;f.style.width='0%';});
+  var barObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.querySelectorAll('.fill').forEach(function(f,i){setTimeout(function(){f.style.width=f.dataset.w;},60*i);});barObs.unobserve(en.target);}})},{threshold:.15});
+  document.querySelectorAll('section').forEach(function(s){if(s.querySelector('.fill'))barObs.observe(s);});
+  // count up the score
+  var sn=document.getElementById('scoreNum'),target=62,started=false;
+  var scoreObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!started){started=true;var n=0;var t=setInterval(function(){n+=2;if(n>=target){n=target;clearInterval(t);}sn.textContent=n;},22);}})},{threshold:.5});
+  scoreObs.observe(document.querySelector('.gradecard'));
+</script>
 </body>
 </html>

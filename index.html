@@ -37,9 +37,40 @@
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
   iconify-icon{display:inline-block;vertical-align:-.125em}
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .script{font-family:'Fraunces',serif;font-style:italic;font-weight:400}
+  ::selection{background:var(--gold-l);color:var(--ink)}
+
+  /* scroll progress */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));box-shadow:0 0 10px rgba(198,151,73,.5)}
+
+  /* hero grain + vignette for depth */
+  .hero .grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+  /* credibility stats */
+  .stats{background:var(--paper);border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:40px 22px;text-align:center}
+  .stat{position:relative}
+  .stat+.stat::before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:1px;background:var(--line)}
+  .stat b{font-family:'Fraunces';font-weight:500;font-size:clamp(2rem,3.6vw,2.7rem);color:var(--gold-d);display:block;line-height:1}
+  .stat span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;display:block;margin-top:8px}
+  @media(max-width:640px){.stats .wrap{grid-template-columns:1fr 1fr;gap:26px 14px}.stat:nth-child(odd)::before{display:none}}
+
+  /* before/after compare slider */
+  .compare{position:relative;max-width:780px;margin:0 auto;aspect-ratio:16/11;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);cursor:ew-resize;user-select:none;touch-action:none;border:1px solid var(--line)}
+  .compare .lay{position:absolute;inset:0}
+  .compare .lay img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .compare .before-clip{clip-path:inset(0 calc(100% - var(--pos,55%)) 0 0)}
+  .compare .before-clip img{filter:grayscale(.4) brightness(.9) contrast(.94) saturate(.8)}
+  .compare .lbl{position:absolute;top:16px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(28,21,24,.66);backdrop-filter:blur(4px);padding:6px 13px;border-radius:50px;z-index:4}
+  .compare .lbl.b{left:16px}.compare .lbl.a{right:16px;background:var(--gold-d)}
+  .compare .handle{position:absolute;top:0;bottom:0;left:var(--pos,55%);width:3px;background:#fff;transform:translateX(-50%);z-index:5;box-shadow:0 0 14px rgba(0,0,0,.4)}
+  .compare .grab{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--gold-d);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .compare .grab iconify-icon{font-size:26px}
+  .compare .drag-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:.72rem;color:#fff;background:rgba(28,21,24,.6);padding:5px 13px;border-radius:50px;z-index:4;letter-spacing:.03em}
+  .ba-sub{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
 
   .anno{background:var(--ink);color:var(--gold-l);font-size:.82rem;font-weight:500;text-align:center;padding:10px 16px;display:flex;gap:9px;align-items:center;justify-content:center;letter-spacing:.02em}
   .anno iconify-icon{font-size:16px;color:var(--gold)}
@@ -280,6 +311,7 @@
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
 <div class="anno">
   <iconify-icon icon="mdi:map-marker"></iconify-icon>
@@ -312,6 +344,7 @@
     <div class="hero-slide s3"></div>
   </div>
   <div class="scrim"></div>
+  <div class="grain"></div>
   <div class="wrap">
     <div class="eyebrow"><span class="ln"></span> Med Spa &middot; Union, Kentucky</div>
     <h1>Ignite your <em>natural</em> beauty.</h1>
@@ -337,6 +370,14 @@
   <div class="it"><iconify-icon icon="mdi:leaf"></iconify-icon><div><b>Wellness</b><span>Weight loss &amp; vitamins</span></div></div>
 </div></div>
 
+<!-- STATS -->
+<div class="stats"><div class="wrap">
+  <div class="stat reveal"><b>12+</b><span>Years clinical care</span></div>
+  <div class="stat reveal"><b>1:1</b><span>Private-suite sessions</span></div>
+  <div class="stat reveal"><b>100%</b><span>Nurse-led &amp; APRN-guided</span></div>
+  <div class="stat reveal"><b>6+</b><span>NKY neighborhoods</span></div>
+</div></div>
+
 <!-- TREATMENTS -->
 <section class="sec" id="treatments"><div class="wrap">
   <div class="sec-head reveal">
@@ -360,13 +401,17 @@
     <div class="kicker"><span class="ln"></span> Real results <span class="ln"></span></div>
     <h2>See the difference for yourself</h2>
     <p>Nothing sells a treatment like the result. A dedicated before-and-after gallery lets first-time clients picture themselves in your chair.</p>
-    <div class="ba-note"><iconify-icon icon="mdi:information-outline"></iconify-icon> Sample layout. Your real, consented client photos load here.</div>
+    <div class="ba-note"><iconify-icon icon="mdi:gesture-swipe-horizontal"></iconify-icon> Sample preview. Drag the slider. Your real, consented client photos load here.</div>
   </div>
-  <div class="ba-grid">
-    <div class="bacard reveal"><div class="pair"><div class="pane before"><span class="lb">Before</span><iconify-icon icon="mdi:image-outline"></iconify-icon></div><div class="pane after"><span class="lb">After</span><iconify-icon icon="mdi:image-outline"></iconify-icon></div></div><div class="cap"><iconify-icon icon="mdi:needle"></iconify-icon> Lip Filler</div></div>
-    <div class="bacard reveal"><div class="pair"><div class="pane before"><span class="lb">Before</span><iconify-icon icon="mdi:image-outline"></iconify-icon></div><div class="pane after"><span class="lb">After</span><iconify-icon icon="mdi:image-outline"></iconify-icon></div></div><div class="cap"><iconify-icon icon="mdi:auto-fix"></iconify-icon> Wrinkle Relaxer</div></div>
-    <div class="bacard reveal"><div class="pair"><div class="pane before"><span class="lb">Before</span><iconify-icon icon="mdi:image-outline"></iconify-icon></div><div class="pane after"><span class="lb">After</span><iconify-icon icon="mdi:image-outline"></iconify-icon></div></div><div class="cap"><iconify-icon icon="mdi:face-woman-shimmer"></iconify-icon> Skin Revision</div></div>
+  <div class="compare reveal" id="compare">
+    <div class="lay"><img src="assets/inj4.jpg" alt="After treatment (sample)"></div>
+    <div class="lay before-clip" id="beforeClip"><img src="assets/inj4.jpg" alt="Before treatment (sample)"></div>
+    <span class="lbl b">Before</span>
+    <span class="lbl a">After</span>
+    <div class="handle" id="cHandle"><div class="grab"><iconify-icon icon="mdi:unfold-more-vertical"></iconify-icon></div></div>
+    <div class="drag-hint"><iconify-icon icon="mdi:arrow-left-right"></iconify-icon> Drag to compare</div>
   </div>
+  <p class="ba-sub">A gallery like this, filled with your own real results, is the fastest way to turn a first-time visitor into a booked client.</p>
 </div></section>
 
 <!-- ABOUT / BOUTIQUE -->
@@ -554,8 +599,27 @@
 
 <script>
   function bookSubmit(e){e.preventDefault();var f=e.target,name=f.name.value||'there';document.getElementById('ok-name').textContent=name;f.style.display='none';document.getElementById('book-ok').style.display='block';return false;}
+  // scroll reveal
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  // scroll progress
+  var prog=document.getElementById('progress');
+  addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';},{passive:true});
+  // before/after compare slider
+  (function(){var c=document.getElementById('compare');if(!c)return;var clip=document.getElementById('beforeClip'),h=document.getElementById('cHandle'),drag=false;
+    function set(x){var r=c.getBoundingClientRect();var p=Math.max(4,Math.min(96,(x-r.left)/r.width*100));c.style.setProperty('--pos',p+'%');clip.style.clipPath='inset(0 '+(100-p)+'% 0 0)';h.style.left=p+'%';}
+    function pt(e){return e.touches?e.touches[0].clientX:e.clientX;}
+    c.addEventListener('pointerdown',function(e){drag=true;set(pt(e));});
+    addEventListener('pointermove',function(e){if(drag)set(pt(e));});
+    addEventListener('pointerup',function(){drag=false;});
+    c.addEventListener('touchstart',function(e){drag=true;set(pt(e));},{passive:true});
+    c.addEventListener('touchmove',function(e){if(drag)set(pt(e));},{passive:true});
+    c.addEventListener('touchend',function(){drag=false;});
+  })();
+  // nav active section
+  var links=[].slice.call(document.querySelectorAll('nav.main a'));
+  var secObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id;links.forEach(function(a){a.style.color=a.getAttribute('href')==='#'+id?'var(--gold-d)':'';});}})},{rootMargin:'-45% 0px -50% 0px'});
+  ['treatments','results','about','reviews','book'].forEach(function(id){var el=document.getElementById(id);if(el)secObs.observe(el);});
 </script>
 </body>
 </html>
