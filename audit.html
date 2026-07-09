@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Growth Audit | Ablaze Aesthetics</title>
+<meta name="description" content="A quick review of the Ablaze Aesthetics website and where a few focused changes could bring in more bookings.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c1518">
+<!-- CLIENT-FACING audit for Ablaze Aesthetics, built by AG1. Honest findings only; no fabricated metrics; medical guards applied. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23a37b30'/%3E%3Cstop offset='1' stop-color='%23e3c987'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%231c1518'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='52' font-style='italic' fill='url(%23g)' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1518; --ink-2:#2c2327;
+    --gold:#c69749; --gold-d:#a37b30; --gold-l:#e3c987;
+    --cream:#faf5ef; --paper:#f3ebdf; --card:#fffdfa;
+    --blush:#e6cfc4; --text:#3a2f2b; --muted:#8a7d76; --line:#ece0d2;
+    --shadow:0 22px 60px -26px rgba(40,25,15,.42);
+    --shadow-sm:0 10px 28px -14px rgba(40,25,15,.28);
+    --r:18px; --maxw:920px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.68;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+  a{color:var(--gold-d)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  iconify-icon{display:inline-block;vertical-align:-.125em}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* header */
+  header{background:var(--ink);color:#f0e6dc;padding:16px 0}
+  header .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:42px;height:42px;border-radius:50%;background:#100b0d;display:grid;place-items:center;border:1px solid rgba(230,207,196,.2)}
+  .brand .mark span{font-family:'Fraunces';font-style:italic;font-size:1.35rem;background:linear-gradient(45deg,var(--gold-d),var(--gold-l));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand b{font-family:'Fraunces';font-weight:500;font-size:1.1rem;color:#fff;display:block;line-height:1}
+  .brand small{font-size:.6rem;color:var(--gold-l);font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+  header .tag{font-size:.78rem;color:#c9bab0;letter-spacing:.14em;text-transform:uppercase}
+
+  /* hero */
+  .top{background:linear-gradient(180deg,var(--paper),var(--cream));padding:66px 0 44px;text-align:center;border-bottom:1px solid var(--line)}
+  .top .kick{display:inline-flex;gap:9px;align-items:center;color:var(--gold-d);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.2em;margin-bottom:18px}
+  .top .kick .ln{width:26px;height:1px;background:var(--gold)}
+  .top h1{font-size:clamp(2.2rem,4.6vw,3.1rem);margin-bottom:16px}
+  .top h1 em{font-style:italic;color:var(--gold-d)}
+  .top p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto 22px}
+  .meta{display:inline-flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font-size:.85rem;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+
+  .sec{padding:52px 0}
+  .sec h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:8px}
+  .sec .lead{color:var(--muted);margin-bottom:30px;font-size:1.04rem}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--gold-d);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.18em;margin-bottom:12px}
+
+  /* strengths */
+  .strengths{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .st{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .st iconify-icon{font-size:24px;color:#3f8f6b;flex:none;margin-top:2px}
+  .st b{font-family:'Fraunces';font-weight:500;color:var(--ink);display:block;margin-bottom:2px}
+  .st p{font-size:.9rem;color:var(--muted)}
+  @media(max-width:680px){.strengths{grid-template-columns:1fr}}
+
+  /* opportunities */
+  .opp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;margin-bottom:16px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+  .opp::before{content:"";position:absolute;top:0;left:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold-d),var(--gold-l))}
+  .opp .num{position:absolute;top:22px;right:26px;font-family:'Fraunces';font-style:italic;font-size:2.4rem;color:var(--paper)}
+  .opp .h{display:flex;gap:13px;align-items:center;margin-bottom:10px}
+  .opp .h .ic{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f7eddd,#efe0c8);color:var(--gold-d);display:grid;place-items:center;flex:none}
+  .opp .h .ic iconify-icon{font-size:22px}
+  .opp .h h3{font-size:1.24rem}
+  .opp .see{font-size:.92rem;color:var(--text);margin-bottom:10px}
+  .opp .why{font-size:.92rem;color:var(--muted);padding-left:14px;border-left:2px solid var(--blush)}
+  .opp .why b{color:var(--gold-d);font-weight:600}
+  .opp .pri{position:absolute;top:24px;right:26px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--gold-d);padding:4px 11px;border-radius:50px}
+
+  /* built */
+  .built{background:var(--ink);color:#f0e6dc;border-radius:22px;padding:40px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+  .built h2{color:#fff}
+  .built .lead{color:#c9bab0;margin-bottom:24px}
+  .built .eyebrow{color:var(--gold-l)}
+  .flist{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:28px}
+  .fl{display:flex;gap:11px;align-items:flex-start;font-size:.94rem;color:#e6ddd4}
+  .fl iconify-icon{color:var(--gold-l);font-size:20px;flex:none;margin-top:2px}
+  .built .cta{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;border-radius:50px;padding:14px 26px;font-size:.95rem;transition:transform .15s,box-shadow .2s;letter-spacing:.02em}
+  .btn-gold{background:linear-gradient(120deg,var(--gold-d),var(--gold));color:#fff;box-shadow:0 12px 26px -12px rgba(163,123,48,.8)}
+  .btn-gold:hover{transform:translateY(-2px)}
+  .built .cta span{font-size:.86rem;color:#a89a90}
+  @media(max-width:620px){.flist{grid-template-columns:1fr}.built{padding:30px 24px}}
+
+  /* disclaimer */
+  .disc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 24px;font-size:.85rem;color:var(--muted);line-height:1.7}
+  .disc b{color:var(--ink)}
+
+  footer{background:var(--ink);color:#a89a90;padding:34px 0;margin-top:52px;text-align:center;font-size:.85rem}
+  footer .brand{justify-content:center;margin-bottom:12px}
+  footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand">
+    <span class="mark"><span>A</span></span>
+    <span><b>Ablaze Aesthetics</b><small>Union, Kentucky</small></span>
+  </div>
+  <span class="tag">Website Growth Audit</span>
+</div></header>
+
+<section class="top">
+  <div class="wrap">
+    <div class="kick"><span class="ln"></span> Prepared for Rachelle <span class="ln"></span></div>
+    <h1>A quick look at your website, and where a few changes bring in <em>more bookings</em>.</h1>
+    <p>You have built something genuinely special. This is a short, honest review of your current site and the handful of focused changes that would turn more first-time visitors into booked clients.</p>
+    <div class="meta"><span><b>Ablaze Aesthetics</b> &middot; Union, KY</span><span>Reviewed: <b>ablazeaestheticsky.com</b></span></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap reveal">
+  <div class="eyebrow"><iconify-icon icon="mdi:heart"></iconify-icon> First, what is working</div>
+  <h2>Your site already does a lot right</h2>
+  <p class="lead">Reading through ablazeaestheticsky.com, there is genuinely strong material here. These are real advantages most med spas cannot claim. The goal is simply to make the best of them impossible to miss.</p>
+  <div class="strengths">
+    <div class="st"><iconify-icon icon="mdi:check-decagram"></iconify-icon><div><b>Real medical credibility</b><p>Nurse-led by Rachelle, RN (12+ years), and APRN-supervised by Tracy Stephens. "Clinically guided" is a true claim, not marketing.</p></div></div>
+    <div class="st"><iconify-icon icon="mdi:check-decagram"></iconify-icon><div><b>A brand with a real point of view</b><p>The private Luxe Suites location, locked-door policy, and "no walk-ins, no crowds, just you" positioning is distinctive and consistent throughout the site.</p></div></div>
+    <div class="st"><iconify-icon icon="mdi:check-decagram"></iconify-icon><div><b>A deep, well-explained menu</b><p>Injectables, dermaplane, glass facials, VI Peel, BioRePeel, HydraFacial, the full Venus Versa lineup (IPL, Venus Viva, DiamondPolar, TriBella), wellness and Botox parties, each already described with care.</p></div></div>
+    <div class="st"><iconify-icon icon="mdi:check-decagram"></iconify-icon><div><b>Clear local intent</b><p>You already name Union, Florence, Burlington, Crestview Hills, Walton, Richwood and more. That local focus is exactly right, it just needs the technical setup to rank on it.</p></div></div>
+    <div class="st"><iconify-icon icon="mdi:check-decagram"></iconify-icon><div><b>The basics are covered</b><p>Online booking (Square) is live, and you already offer payment plans and gift cards, so the buying path exists.</p></div></div>
+    <div class="st"><iconify-icon icon="mdi:check-decagram"></iconify-icon><div><b>Thoughtful FAQs and aftercare</b><p>Your FAQ answers real hesitations, and "we are always just a text or call away" is exactly the reassurance a first-time injectable client needs.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:linear-gradient(180deg,var(--cream),var(--paper))"><div class="wrap">
+  <div class="reveal">
+    <div class="eyebrow"><iconify-icon icon="mdi:target"></iconify-icon> The opportunities</div>
+    <h2>Where a few changes move the needle</h2>
+    <p class="lead">Each of these builds on what you already have, and most are a website fix rather than more ad spend. They are ordered by how directly they move bookings.</p>
+  </div>
+
+  <div class="opp reveal"><span class="pri">Highest impact</span>
+    <div class="h"><div class="ic"><iconify-icon icon="mdi:image-multiple"></iconify-icon></div><h3>1. A before &amp; after gallery</h3></div>
+    <p class="see">Injectables and skin treatments are chosen on the result. Right now a first-time visitor has nothing to picture herself in.</p>
+    <p class="why"><b>Why it matters:</b> the number-one question before booking is "will this look natural on me?" A consent-based gallery, organized by treatment, answers it, so she books with you instead of the spa that shows results.</p>
+  </div>
+
+  <div class="opp reveal">
+    <div class="h"><div class="ic"><iconify-icon icon="mdi:star"></iconify-icon></div><h3>2. Your reviews, on the page</h3></div>
+    <p class="see">Your happy clients are your best marketing, but a visitor has to leave to Google to find them.</p>
+    <p class="why"><b>Why it matters:</b> social proof on the homepage, with a name and a town, is what turns a browser into a booking. It should be one of the first things she sees.</p>
+  </div>
+
+  <div class="opp reveal">
+    <div class="h"><div class="ic"><iconify-icon icon="mdi:map-marker-radius"></iconify-icon></div><h3>3. Owning local search</h3></div>
+    <p class="see">Searches like "med spa Union KY" and "botox Northern Kentucky" are winnable, but the site is not currently set up to rank for them, and the listed number reads as out-of-area.</p>
+    <p class="why"><b>Why it matters:</b> consistent local details and on-page structure help you show up when a nearby client is ready to book, which is the highest-intent traffic there is.</p>
+  </div>
+
+  <div class="opp reveal">
+    <div class="h"><div class="ic"><iconify-icon icon="mdi:account-star"></iconify-icon></div><h3>4. Your story, front and center</h3></div>
+    <p class="see">Your experience and your medical director are on the site, but they sit below the fold instead of leading.</p>
+    <p class="why"><b>Why it matters:</b> in aesthetics, people book the person as much as the treatment. "Nurse-led, APRN-supervised, private suite" is trust you already own, it should be one of the first things a visitor sees.</p>
+  </div>
+
+  <div class="opp reveal">
+    <div class="h"><div class="ic"><iconify-icon icon="mdi:tag-heart"></iconify-icon></div><h3>5. A simple pricing cue</h3></div>
+    <p class="see">You already offer payment plans and gift cards, which is great. What is missing is any sense of treatment cost.</p>
+    <p class="why"><b>Why it matters:</b> you do not need a full price list, just a "starting from" or "consult-based" signal next to your treatments. Total silence on price makes some ready-to-book clients quietly leave.</p>
+  </div>
+
+  <div class="opp reveal">
+    <div class="h"><div class="ic"><iconify-icon icon="mdi:crown-outline"></iconify-icon></div><h3>6. A membership or package program</h3></div>
+    <p class="see">You have gift cards and payment plans, but no way for a client to commit to coming back.</p>
+    <p class="why"><b>Why it matters:</b> memberships and treatment packages turn a one-time facial into a regular, so you get predictable monthly income and clients who keep their glow. It is one of the most reliable growth levers a med spa has.</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap reveal"><div class="built">
+  <div class="eyebrow"><iconify-icon icon="mdi:auto-awesome"></iconify-icon> What we built for you</div>
+  <h2>A preview of the new site</h2>
+  <p class="lead">Rather than just describe it, we built you a working version that puts all of this into practice.</p>
+  <div class="flist">
+    <div class="fl"><iconify-icon icon="mdi:check-circle"></iconify-icon><span>A before &amp; after gallery, ready for your consented photos</span></div>
+    <div class="fl"><iconify-icon icon="mdi:check-circle"></iconify-icon><span>A reviews section for your real Google &amp; Facebook reviews</span></div>
+    <div class="fl"><iconify-icon icon="mdi:check-circle"></iconify-icon><span>Your credentials and private-suite story up front</span></div>
+    <div class="fl"><iconify-icon icon="mdi:check-circle"></iconify-icon><span>Booking-forward, wired to your Square scheduler</span></div>
+    <div class="fl"><iconify-icon icon="mdi:check-circle"></iconify-icon><span>Local search structure for Union &amp; Northern Kentucky</span></div>
+    <div class="fl"><iconify-icon icon="mdi:check-circle"></iconify-icon><span>Elegant, mobile-first, and true to your brand</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-gold" href="https://andrei170.github.io/ablaze-aesthetics-site/" target="_blank" rel="noopener"><iconify-icon icon="mdi:open-in-new"></iconify-icon> View Your New Site</a>
+    <span>Live preview &middot; a starting point we tailor with you</span>
+  </div>
+</div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap reveal">
+  <div class="disc">
+    <b>A note on honesty.</b> Individual results vary and are never guaranteed. The before/after and review areas in the preview are sample layouts, they are filled only with your own real, consented client photos and genuine reviews. All treatments are consultation-based and performed or overseen by licensed medical professionals. This audit is a friendly review, not a promise of specific results.
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="display:inline-flex"><span class="mark" style="width:36px;height:36px"><span style="font-size:1.1rem">A</span></span><span><b>Ablaze Aesthetics</b></span></div>
+    <p>Website growth audit &middot; prepared with care.</p>
+  </div>
+</footer>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
