@@ -103,7 +103,7 @@
     <div class="gradecard">
       <div class="eyebrow" style="position:relative">Overall Grade</div>
       <div class="bigletter">C-</div>
-      <div class="score100"><span id="scoreNum">0</span> / 100</div>
+      <div class="score100"><span id="scoreNum">62</span> / 100</div>
     </div>
     <div class="heroread">
       <h2>A warm, well-written brand, with no proof and no local muscle.</h2>
@@ -191,15 +191,18 @@
 
 <footer>Prepared by Andrei Givero · AG Consulting &nbsp;|&nbsp; andrei170.github.io/ag1</footer>
 <script>
-  // animate scorecard bars: capture, zero, restore on scroll-in
-  var fills=[].slice.call(document.querySelectorAll('.fill'));
-  fills.forEach(function(f){f.dataset.w=f.style.width;f.style.width='0%';});
-  var barObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.querySelectorAll('.fill').forEach(function(f,i){setTimeout(function(){f.style.width=f.dataset.w;},60*i);});barObs.unobserve(en.target);}})},{threshold:.15});
-  document.querySelectorAll('section').forEach(function(s){if(s.querySelector('.fill'))barObs.observe(s);});
-  // count up the score
-  var sn=document.getElementById('scoreNum'),target=62,started=false;
-  var scoreObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!started){started=true;var n=0;var t=setInterval(function(){n+=2;if(n>=target){n=target;clearInterval(t);}sn.textContent=n;},22);}})},{threshold:.5});
-  scoreObs.observe(document.querySelector('.gradecard'));
+  // fill-bar animation as a safe enhancement: bars already show at their real width;
+  // this just adds a grow-in when the scorecard scrolls into view. If anything fails, bars stay correct.
+  try{
+    var fills=[].slice.call(document.querySelectorAll('.fill'));
+    var targets=fills.map(function(f){return f.style.width;});
+    fills.forEach(function(f){f.style.width='0%';});
+    var sec=document.querySelector('.grid');
+    var obs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){fills.forEach(function(f,i){setTimeout(function(){f.style.width=targets[i];},50*i);});obs.disconnect();}})},{threshold:.1});
+    if(sec){obs.observe(sec);}else{fills.forEach(function(f,i){f.style.width=targets[i];});}
+    // safety net: if not triggered within 1.2s, force fill
+    setTimeout(function(){fills.forEach(function(f,i){if(f.style.width==='0%')f.style.width=targets[i];});},1200);
+  }catch(e){}
 </script>
 </body>
 </html>
